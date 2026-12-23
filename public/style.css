@@ -1,0 +1,139 @@
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#18221e, #f2f5ee);
+  --line: light-dark(#dce2de, #37443e);
+  --muted: light-dark(#536159, #adbbb2);
+}
+body {
+  width: 332px;
+  margin: 18px;
+  background: light-dark(#f7f9f6, #131b18);
+  color: var(--ink);
+  font: 13px/1.5 system-ui;
+}
+header,
+.row,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+header {
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: light-dark(white, #202b26);
+  padding: 8px;
+  box-sizing: border-box;
+}
+button,
+summary,
+select,
+label {
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(0.93);
+}
+header button,
+footer button {
+  font: 600 12px system-ui;
+  padding: 6px 10px;
+}
+header button,
+small {
+  margin-left: auto;
+}
+p,
+small,
+footer,
+summary {
+  color: var(--muted);
+}
+select,
+textarea,
+#copy {
+  width: 100%;
+}
+textarea {
+  height: 155px;
+  resize: vertical;
+  padding: 12px;
+  line-height: 1.6;
+}
+.row {
+  margin: 12px 0;
+  justify-content: space-between;
+}
+input[type="checkbox"] {
+  accent-color: #598832;
+  vertical-align: middle;
+  margin: 0 3px 2px 0;
+}
+details input {
+  width: 44%;
+}
+#copy {
+  background: #c4f878;
+  color: #15250d;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 12px;
+  margin: 14px 0;
+  border: none;
+}
+footer {
+  justify-content: center;
+}
+button:disabled {
+  opacity: 0.5;
+}
+#title {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#toggle {
+  background: #c4f878;
+  color: #15250d;
+  font-weight: 700;
+  min-width: 150px;
+}
+#toggle.live {
+  background: #ffb8a6;
+  color: #361c16;
+}
+#meter {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+#meter div {
+  background: #75b74d;
+  height: 100%;
+  width: 0;
+  transition: width 0.2s;
+}
+#note {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+#copy {
+  margin-top: 0;
+}
+#clear {
+  padding: 4px 10px;
+}
+#status {
+  overflow-wrap: anywhere;
+}

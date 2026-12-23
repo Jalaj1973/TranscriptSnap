@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.zip
+.DS_Store
+.env*
+dist-whisper/
+legacy/
+native/
+models/*
+!models/Xenova/
+models/Xenova/*
+!models/Xenova/whisper-tiny.en/
+Jalaj_Balodi.*
+tests/voice.wav

@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "TranscriptSnap",
+  "version": "0.6.0",
+  "description": "Transcribe the current tab\u2019s audio locally from the toolbar.",
+  "permissions": [
+    "activeTab",
+    "tabCapture",
+    "offscreen"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TranscriptSnap"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      }
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self'"
+  },
+  "minimum_chrome_version": "116",
+  "background": {
+    "service_worker": "background.js"
+  }
+}

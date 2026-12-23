@@ -1,0 +1,3 @@
+English streaming model: csukuangfj/sherpa-onnx-streaming-zipformer-en-20M-2023-02-17, revision d42f2d9f7ca24806fb667456a18a9f1b60f70d16 (Apache-2.0). Sherpaw ASR 0.3.0, copyright 2025 Makito. Sherpa-ONNX, copyright k2-fsa contributors (Apache-2.0).
+
+English refinement: OpenAI Whisper Tiny English (MIT), converted to ONNX by Xenova, https://huggingface.co/Xenova/whisper-tiny.en. Transformers.js 3.8.1 (Apache 2.0) and ONNX Runtime Web (MIT). See packaged license files.

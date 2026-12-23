@@ -1,0 +1,21 @@
+{
+  "name": "transcriptsnap",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && mkdir -p dist && cp public/* dist/ && esbuild src/popup.ts src/audio.ts src/background.ts --bundle --minify --outdir=dist && mkdir -p dist/asr && cp node_modules/@sherpaw/asr/dist/*.js dist/asr/ && cp -R node_modules/@sherpaw/asr/dist/prebuilt dist/asr/ && cp -R streaming dist/ && mkdir -p dist/models/Xenova && cp -R models/Xenova/whisper-tiny.en dist/models/Xenova/ && cp vendor/* dist/ && node pack-assets.mjs",
+    "test": "vitest run && node smoke.mjs",
+    "smoke": "node smoke.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "esbuild": "^0.25.12",
+    "playwright": "^1.66.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "@sherpaw/asr": "^0.3.0"
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>TranscriptSnap</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <svg width="32" height="32" viewBox="0 0 32 32">
+      <rect width="32" height="32" rx="10" fill="#c4f878" />
+      <path
+        d="M7 15v3m4-8v12m5-16v20m5-15v10m4-7v4"
+        stroke="#182715"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      /></svg
+    >TranscriptSnap
+  </header>
+  <p id="title">Current tab</p>
+  <div class="row">
+    <span id="spoken">English · Offline</span>
+    <button id="toggle" disabled>Start listening</button>
+  </div>
+  <label
+    ><input id="hybrid" type="checkbox" checked /> Refine with Whisper</label
+  >
+  <small id="quality"></small>
+  <div style="height: 10px"></div>
+  <div id="meter"><div></div></div>
+  <p id="status" role="status">Ready · On-device audio only</p>
+  <textarea
+    readonly
+    id="output"
+    aria-label="Transcript"
+    placeholder="Play the video and start listening. Live words may change as the audio plays."
+  ></textarea>
+  <div class="row">
+    <label><input id="stamp" type="checkbox" /> Timestamps</label
+    ><small id="count"></small><button id="clear" disabled>Clear</button>
+  </div>
+  <button id="copy" disabled>Copy transcript</button>
+  <footer>
+    Save as <button disabled>TXT</button><button disabled>MD</button
+    ><button disabled>SRT</button>
+  </footer>
+  <p id="note">
+    Listening continues when you close this popup. Reopen it to stop.
+  </p>
+  <script src="popup.js"></script>
+</html>
