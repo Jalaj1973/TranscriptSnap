@@ -1,6 +1,33 @@
-# TranscriptSnap 0.6 · English hybrid captions
+# TranscriptSnap
 
-Reload the existing dist directory in chrome://extensions or load it unpacked with Developer mode enabled. Open the popup on a playing tab and choose Start listening. Refine with Whisper is on by default. Turn it off before starting to save CPU and memory. No account, subscription, key, site scripting, microphone, model download or cloud inference is required.
+Get live English captions from a Chrome tab and save the transcript as TXT, Markdown, or SRT. Audio stays on the device. The extension bundles its models and runs without an account or cloud inference.
+
+![TranscriptSnap after an offline caption test](docs/captions.png)
+
+## Build and install
+
+1. Install Node.js 20 or later and run `npm ci` in the project directory.
+2. Run `npm run build` to create `dist`.
+3. Open `chrome://extensions`, enable Developer mode, choose **Load unpacked**, and select `dist`.
+4. Play a tab, open TranscriptSnap, and choose **Start listening**. Leave **Refine with Whisper** enabled for a second transcription pass.
+
+## Local benchmark
+
+On an Apple M3, the first partial caption appeared a median of **586 ms** after playback began across 10 offline Chromium runs. Observed times ranged from 468 to 941 ms. Capture was already running. Polling at 100 ms intervals measures when the first draft is observed, including drafts that later change.
+
+Each run used the same 3.98 second English clip. Nine final transcripts matched all 13 reference words after normalization. One had an extra word. These results describe a single clip and do not predict accuracy for other speakers or recordings.
+
+To repeat the procedure, provide a local recording as described below and run `node smoke.mjs` ten times. Each run uses a fresh session, disables networking before transcription, and checks that capture stops. Different recordings and devices will produce different results.
+
+## Audio pipeline
+
+```text
+Tab capture → AudioWorklet → Zipformer worker → Live draft
+                                    ↓
+                             Segment boundary
+                                    ↓
+                        Optional Whisper worker → Reviewed captions
+```
 
 Listening continues after the popup closes. Reopen it to stop and wait for Finished before saving. The REC badge shows capture. The extension hears everything in the selected tab, including ads. Protected media may be silent. Save before clearing, starting again or closing Chrome. Timecodes are approximate and relative to recording start.
 
